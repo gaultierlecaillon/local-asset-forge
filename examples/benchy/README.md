@@ -35,6 +35,49 @@ The job turns on the full set of maps, texture guidance at 1.5 and 30 texture st
 
 Three takes of water lapping against a hull, then an 8-second loop without a seam from take 3. Listen to the takes before you trust the choice: `measure` cannot tell a pleasant sound from an unpleasant one.
 
+## 5. The Unity scene
+
+<img src="../../docs/media/warship_unity.jpg" width="820" alt="The warship on an ocean at golden hour, rendered in Unity">
+
+*[The ten-second clip](../../docs/media/warship_float.mp4), recorded from this scene.*
+
+The files in [unity/](unity/) rebuild the scene behind the clip. It was made with Unity 6000.6.11f1, HDRP 17.6 and the glTFast package 6.21.0, driven from the Unity CLI with the Pipeline package; other versions are untested.
+
+| File | What it does |
+|---|---|
+| `extract_textures.py` | pulls the three textures out of the GLB and repacks the mask the way HDRP reads it |
+| `Build.cs` | builds the whole scene: sun, sky, clouds, ocean, boat material, camera |
+| `BoatFloat.cs` | makes the hull follow the wave height at bow, stern and both sides |
+| `FrameRecorder.cs` | records 300 frames at 30 per second in play mode, then stops |
+
+1. Create a project from the High Definition 3D template and add `com.unity.cloud.gltfast` to it.
+2. Copy the model to `Assets/Benchy/warship_final.glb`, and `BoatFloat.cs` and `FrameRecorder.cs` to `Assets/Benchy/`.
+3. Extract the textures beside it:
+
+   ```powershell
+   python examples\benchy\unity\extract_textures.py out\models\warship_trellis2_s1_recolor.glb MyProject\Assets\Benchy
+   ```
+
+4. Copy `Build.cs` to `AgentScripts/` in the project (outside `Assets`), open the project, and run it:
+
+   ```powershell
+   unity command script run --file AgentScripts/Build.cs --entry Build.All
+   ```
+
+5. Enter play mode. The frames land in `Recordings/frames`. Join them with a soundtrack:
+
+   ```powershell
+   ffmpeg -framerate 30 -i Recordings/frames/f_%04d.jpg -i ambience.mp3 -t 10 -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac clip.mp4
+   ```
+
+Why the textures are extracted: the material glTFast gives the model rendered see-through in HDRP here, so `Build.cs` puts the textures on a standard HDRP Lit material instead.
+
+For a still, set `timeMultiplier` to 0 in `Build.cs`: frozen water gives a sharper frame.
+
+What the scene does not have: foam or a wake around the hull, and a shadow or reflection of the boat on the water. The boat is placed on the waves by the script, not by physics.
+
+The soundtrack of the published clip is a sailing-boat ambience recorded by the Freesound community, not the water loop from step 3. Check the licence of any recording you use.
+
 ## What to expect if you run it
 
 - The picture step reproduces exactly with the same seed. The 3D step is close but not identical from run to run, and the boat may come out facing either way along its length.
