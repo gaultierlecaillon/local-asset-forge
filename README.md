@@ -11,9 +11,9 @@ No credits. No cloud. No account.
 ![ComfyUI 0.44+](https://img.shields.io/badge/ComfyUI-0.44%2B-3b82f6)
 ![agent ready](https://img.shields.io/badge/agent-ready-8b5cf6)
 
-<img src="docs/media/benchy.gif" width="640" alt="A 3D model of the Benchy boat bobbing on water, rebuilt from one photo">
+<img src="docs/media/warship_float.gif" width="640" alt="A weathered grey warship version of the Benchy boat crossing the frame on open sea, smoke trailing from its chimney">
 
-*One photo in. A 3D model and its sound out, on one graphics card. [Watch it with sound](docs/media/benchy.mp4).*
+*One photo and one sentence in. A textured 3D model out, under way in a game engine. [Watch it with sound](docs/media/warship_float.mp4).*
 
 </div>
 
@@ -21,54 +21,52 @@ No credits. No cloud. No account.
 
 ## The Benchy test
 
-3D printing has [3DBenchy](https://www.3dbenchy.com), the little boat everyone prints first to see what their printer gets wrong. We ran it through the kit for the same reason.
+3D printing has [3DBenchy](https://www.3dbenchy.com), the little boat everyone prints first to see what their printer gets wrong. We ran it through the kit for the same reason, and asked for more than a copy: the same boat, as a rusty warship.
 
-### 1. One picture
+### 1. One photo, one sentence
 
 <img src="docs/media/benchy_input.jpg" width="360" alt="A photo of an orange 3D-printed Benchy boat">
 
-A single photo of a printed Benchy. No other view, no measurements.
-
-### 2. The 3D model
+A single photo of a printed Benchy is the reference. The prompt names it as "image 1" and says what to change:
 
 ```json
-[{"name": "benchy", "image": "benchy.png", "faces": 20000}]
+[{"name": "warship", "refs": ["examples/benchy/benchy_photo.png"], "seeds": [1, 2, 3, 4],
+  "prompt": "the boat from image 1, exactly the same shape, proportions and camera angle, repainted as a realistic weathered warship: matte grey naval paint on the hull and cabin, a dark red anti-fouling band below the waterline, rust streaks running down from the seams and the hawsehole, chipped paint on the edges, a white hull number 01 painted on the bow, a soot-blackened chimney top, worn steel deck, photorealistic scale model, single object, plain white background, soft even studio light"}]
 ```
 
 ```powershell
-.\forge.ps1 model benchy.json
+.\forge.ps1 image examples\benchy\1_image.json
 ```
 
-<img src="docs/media/benchy_model.jpg" width="820" alt="The generated model: textured from the front, as a wireframe, and from the back">
+### 2. The picture
 
-19,980 triangles, a 2048 texture, a 2.1 MB GLB, in 4 min 26 s. The right-hand view is the back of the boat, which the photo never showed.
+<img src="docs/media/warship_picture.jpg" width="420" alt="The generated picture: the same boat repainted grey with rust, a red waterline band and a white 01 on the bow">
 
-| What the Benchy tests | Result |
-|---|---|
-| Hollow chimney | kept |
-| Arched doorways you can see through | kept, both sides |
-| Open front window with its frame | kept |
-| Hawsehole on the bow | kept, as a recess |
-| Box on the rear deck | kept |
-| The back, unseen in the photo | invented, and plausible |
-| Colour | **drifted**: the orange came out salmon |
+Four repaints in about 4 seconds each. This is seed 4. The image model keeps the idea of the boat, not its exact proportions, so look at all four before choosing.
 
-### 3. The sound
+### 3. The 3D model
 
 ```json
-[{"name": "water_lap", "seconds": 10, "seeds": [1, 2, 3],
-  "prompt": "Gentle small waves lapping against the hull of a small boat on a calm lake, soft water slaps and ripples, steady, constant, continuous loop. Close, quiet, no wind, no birds, no voices, no music."}]
+[{"name": "warship", "image": "out/images/warship_s4.png", "faces": 20000, "tex": 2048,
+  "maps": "full", "tex_cfg": 1.5, "tex_steps": 30, "seeds": [1]}]
 ```
 
 ```powershell
-.\forge.ps1 sound water.json      # three takes, 0.6 s each
-.\forge.ps1 measure water_lap     # which take is the steadiest
-.\forge.ps1 cut water_cuts.json   # an 8-second loop without a seam
+.\forge.ps1 model examples\benchy\2_model.json
+.\forge.ps1 recolor out\models\warship_trellis2_s1.glb out\images\warship_s4.png
 ```
 
-### 4. Together
+<img src="docs/media/warship_final.jpg" width="820" alt="The generated warship model from four angles">
 
-The model and the loop, dropped into a small water scene: the clip at the top of this page. The scene itself is a few lines of three.js and is not part of the kit; in your project it would be your game engine.
+19,974 triangles, three 2048 textures (colour, metal and roughness, relief), an 8.9 MB GLB, in 5 to 8 minutes. The back and the deck, which the picture never showed, are invented. `recolor` removes the green cast the 3D step gives to grey paint.
+
+### 4. In the engine
+
+<img src="docs/media/warship_unity.jpg" width="820" alt="The warship model crossing an ocean under a midday sky, smoke trailing from its chimney, rendered in Unity">
+
+The GLB dropped into a Unity HDRP scene: an ocean, a midday sky, a script that makes the hull ride the swell while it moves, and exhaust smoke from the chimney. The clip at the top of this page is ten seconds of that scene, filmed by a fixed camera. The scene scripts and the steps are in [examples/benchy](examples/benchy/#5-the-unity-scene); Unity is not part of the kit, and any engine that reads GLB would do.
+
+**The sound part of the kit does not work well yet.** The example includes a water loop made with it (`3_sound.json`, `4_cuts.json`), but it was not good enough for the clip. What you hear in the clip is not from the kit: the sea ambience and the diesel engine are two free samples we downloaded from Freesound, and the engine's drop in pitch as the boat passes is added in the mix and exaggerated.
 
 ---
 
@@ -237,7 +235,7 @@ We would rather you know now.
 |---|---|
 | [Images](docs/images.md) | prompts, reference pictures, what goes wrong |
 | [3D models](docs/models.md) | what picture to feed it, budgets, maps, memory, texture tuning from eleven test builds |
-| [The Benchy as a warship](examples/benchy/) | a full worked example: photo, prompt, model, sound, with the job files |
+| [The Benchy as a warship](examples/benchy/) | a full worked example: photo, prompt, model, sound and a Unity scene, with the job files and scripts |
 | [Sound](docs/sound.md) | prompts, sorting takes, loops, and why your ear still decides |
 | [Your own style LoRA](docs/style-lora.md) | keeping every picture in one art style |
 | [Licences](docs/licences.md) | what each model allows; read it before you ship |
