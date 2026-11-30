@@ -13,7 +13,7 @@ This page goes through it step by step, with the exact job files and settings. S
 | [1. The photo](#1-the-photo) | a camera | |
 | [2. The picture](#2-the-picture) | `image` | 4 to 7 s a picture |
 | [3. The model](#3-the-model) | `model`, `recolor` | 5 to 8 min |
-| [4. The sound](#4-the-sound) | `sound`, `measure`, `cut` | 1 to 3 s a take |
+| [4. The sound](#4-the-sound) (not working well yet) | `sound`, `measure`, `cut` | 1 to 3 s a take |
 | [5. The Unity scene](#5-the-unity-scene) | Unity HDRP | |
 
 Run the commands from the root of the kit, with a `forge.toml` there (a copy of `forge.example.toml` is enough).
@@ -87,6 +87,8 @@ What the settings do:
 The three 2048 textures inside the GLB. The mask is shown here as Unity's HDRP reads it, after the repacking in step 5.
 
 ## 4. The sound
+
+> **This is the weak part of the kit.** The sound tool does not work well yet. The loop made here was not good enough for the clip, which uses free samples downloaded online instead (see [5.5](#55-the-soundtrack)). The step is kept to show how the tool is driven.
 
 ```json
 [
@@ -190,7 +192,7 @@ The script lays an engine recording over an ambience. As the boat passes mid-fra
 
 The pitch drop is exaggerated. At 2.6 m/s and 36 m from the camera a real engine would shift by well under 1 %, which nobody hears, so the script treats it as passing 8 m from the microphone at 13 m/s. The numbers are at the top of the script.
 
-The soundtrack of the published clip is two recordings from the Freesound community, a sailing-boat ambience and a diesel motor on a fishing boat, not the water loop from step 4. They are not in this repository. Check the licence of any recording you use.
+The soundtrack of the published clip is not made by the kit. It is two free samples we downloaded from Freesound, a sailing-boat ambience and a diesel motor on a fishing boat, because the water loop from step 4 was not good enough. The samples are not in this repository. Check the licence of any recording you use.
 
 ## What to expect if you run it
 

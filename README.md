@@ -66,7 +66,7 @@ Four repaints in about 4 seconds each. This is seed 4. The image model keeps the
 
 The GLB dropped into a Unity HDRP scene: an ocean, a midday sky, a script that makes the hull ride the swell while it moves, and exhaust smoke from the chimney. The clip at the top of this page is ten seconds of that scene, filmed by a fixed camera. The scene scripts and the steps are in [examples/benchy](examples/benchy/#5-the-unity-scene); Unity is not part of the kit, and any engine that reads GLB would do.
 
-The kit also makes sound, and the example includes a water loop made with it (`3_sound.json`, `4_cuts.json`). What you hear in the clip is not from the kit: the sea ambience and the diesel engine are two recordings from the Freesound community, and the engine's drop in pitch as the boat passes is added in the mix and exaggerated.
+**The sound part of the kit does not work well yet.** The example includes a water loop made with it (`3_sound.json`, `4_cuts.json`), but it was not good enough for the clip. What you hear in the clip is not from the kit: the sea ambience and the diesel engine are two free samples we downloaded from Freesound, and the engine's drop in pitch as the boat passes is added in the mix and exaggerated.
 
 ---
 
