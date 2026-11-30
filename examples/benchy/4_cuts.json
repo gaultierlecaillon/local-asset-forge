@@ -1,0 +1,3 @@
+[
+  {"src": "water_lap_s3.flac", "out": "water_lap_loop.wav", "kind": "loop", "start": 0.5, "end": 9.5, "blend": 1, "mono": false, "peak": -6}
+]

@@ -35,6 +35,8 @@ faces = 10000                   # triangle budget
 tex = 2048                      # texture size
 maps = "color"                  # "color": base colour only. "full": also metal/roughness, normal and occlusion.
 shape_res = 1536                # 1024 needs far less graphics memory and is plenty for a small prop
+tex_cfg = 1.0                   # texture guidance. 1 is off; 1.5 is sharper and more faithful, for a longer build
+tex_steps = 12                  # 30 gives cleaner colour and lettering
 seeds = [1]
 
 [sound]

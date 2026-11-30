@@ -1,0 +1,12 @@
+[
+  {
+    "name": "warship",
+    "image": "out/images/warship_s4.png",
+    "faces": 20000,
+    "tex": 2048,
+    "maps": "full",
+    "tex_cfg": 1.5,
+    "tex_steps": 30,
+    "seeds": [1]
+  }
+]

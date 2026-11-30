@@ -236,7 +236,8 @@ We would rather you know now.
 | | |
 |---|---|
 | [Images](docs/images.md) | prompts, reference pictures, what goes wrong |
-| [3D models](docs/models.md) | what picture to feed it, budgets, maps, memory, and a comparison with a paid cloud generator |
+| [3D models](docs/models.md) | what picture to feed it, budgets, maps, memory, texture tuning from eleven test builds |
+| [The Benchy as a warship](examples/benchy/) | a full worked example: photo, prompt, model, sound, with the job files |
 | [Sound](docs/sound.md) | prompts, sorting takes, loops, and why your ear still decides |
 | [Your own style LoRA](docs/style-lora.md) | keeping every picture in one art style |
 | [Licences](docs/licences.md) | what each model allows; read it before you ship |

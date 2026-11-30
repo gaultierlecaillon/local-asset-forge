@@ -20,6 +20,7 @@ Settings come from `forge.toml`, looked up from the current folder upward. Run f
 | `measure NAME ...` | the takes of a sound job | a table: hits, start, length, peak, brightness, sway, clicks |
 | `cut cuts.json` | chosen takes | 16-bit WAV in `[paths] sounds` |
 | `glbstat FILE.glb` | a model | triangles, vertices, texture sizes |
+| `recolor MODEL.glb PICTURE` | a model and the picture it came from | `NAME_recolor.glb`, with the colour cast removed |
 | `free` | | unloads ComfyUI's models, frees graphics memory |
 
 `forge.ps1 COMMAND --help` lists every field of the jobs file. `--out DIR` overrides the output folder. `--config FILE` picks a config.
@@ -29,6 +30,8 @@ Settings come from `forge.toml`, looked up from the current folder upward. Run f
 - **Look at what you make.** Open every picture you generate before using it. Check a model's picture against the object you asked for, and run `glbstat` on the GLB.
 - **Few seeds first.** Two to four seeds of one job, look, then decide. A batch of fifty that nobody inspects is waste.
 - **You cannot hear.** `measure` and a spectrogram (`ffmpeg -i take.flac -lavfi showspectrumpic out.png`) tell you how many hits a take has, where the silence is and whether a loop is steady. They do not tell you whether it sounds good. Make two or three sounds, have the user listen, then continue. Never accept a batch of sounds on measurements alone.
+- **Soft or smudged texture on a model:** set `"tex_cfg": 1.5, "tex_steps": 30` in the job, not more triangles or a bigger texture. See "Tuning the texture" in `docs/models.md`.
+- **Check which way a model faces** when you place it: the front can point either way along its length.
 - **One object, plain white background** for any picture that will become a 3D model. Three-quarter view works well.
 - **Name reference pictures in the prompt** as "image 1", "image 2", "image 3", in the order of `refs`.
 - **Share the GPU.** A game editor in play mode and a 3D job together can overflow graphics memory: the job then takes several times longer or fails. Use `shape_res: 1024` for small props, and run `free` when a batch is done.

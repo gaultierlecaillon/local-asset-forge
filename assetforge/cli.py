@@ -9,6 +9,7 @@
     forge.py measure PREFIX ...           sort sound takes by numbers
     forge.py cut cuts.json                trim, level and loop the chosen takes into WAV files
     forge.py glbstat FILE.glb ...         triangles and texture sizes
+    forge.py recolor MODEL.glb PICTURE    remove a model's colour cast, using the picture it was built from
     forge.py dataset captions.json ...    build a training set for your own style LoRA
 
 Settings come from forge.toml (see forge.example.toml), found in the current folder or above it.
@@ -16,7 +17,7 @@ Settings come from forge.toml (see forge.example.toml), found in the current fol
 """
 import argparse
 
-from . import audio, config, dataset, doctor, glbstat, image, install, model, sound
+from . import audio, config, dataset, doctor, glbstat, image, install, model, recolor, sound
 
 
 def main(argv=None):
@@ -49,6 +50,11 @@ def main(argv=None):
     p.add_argument("cuts", help="the cuts file")
     p = add("glbstat", glbstat.main, glbstat.__doc__)
     p.add_argument("glb", nargs="+")
+    p = add("recolor", recolor.main, recolor.__doc__)
+    p.add_argument("glb", help="the model")
+    p.add_argument("picture", help="the picture the model was built from")
+    p.add_argument("--strength", default="tint", help="tint (default), or a number from 0 to 1")
+    p.add_argument("--out", help="the file to write (default: NAME_recolor.glb beside the model)")
     p = add("dataset", dataset.main, dataset.__doc__)
     p.add_argument("captions", help="captions.json")
     p.add_argument("--out", required=True, help="the dataset folder to write")

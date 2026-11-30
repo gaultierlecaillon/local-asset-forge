@@ -1,0 +1,8 @@
+[
+  {
+    "name": "warship",
+    "refs": ["examples/benchy/benchy_photo.png"],
+    "seeds": [1, 2, 3, 4],
+    "prompt": "the boat from image 1, exactly the same shape, proportions and camera angle, repainted as a realistic weathered warship: matte grey naval paint on the hull and cabin, a dark red anti-fouling band below the waterline, rust streaks running down from the seams and the hawsehole, chipped paint on the edges, a white hull number 01 painted on the bow, a soot-blackened chimney top, worn steel deck, photorealistic scale model, single object, plain white background, soft even studio light"
+  }
+]

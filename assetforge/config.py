@@ -46,6 +46,8 @@ DEFAULTS = {
         "tex": 2048,
         "maps": "color",
         "shape_res": 1536,
+        "tex_cfg": 1.0,     # texture guidance; 1 is off
+        "tex_steps": 12,
         "seeds": [1],
     },
     "sound": {

@@ -15,11 +15,14 @@ jobs.json is a list of jobs:
     seeds      one model per seed (default [1])
     shape_res  shape resolution (default 1536). 1024 is plenty for a small piece and needs far less memory: the
                shape decode can ask for 9 to 10 GB and fails when something else holds part of the GPU
+    tex_cfg    texture guidance (default 1, which is off). 1.5 gives a clearly sharper, more faithful texture;
+               3 looks etched. Doubles the work of the texture stage.
+    tex_steps  texture sampling steps (default 12). 30 gives cleaner colour and lettering.
 
 The chain follows ComfyUI's "Pixal3D & TRELLIS.2: Image to Model" template: background removal, sparse
 structure, shape, texture voxels, then remesh (768, solid), QEM decimation to the budget, unwrap, and bake.
 One GLB per seed, maps embedded, saved as NAME_MODEL_sSEED.glb in [paths] models.
-`forge.py glbstat` prints a GLB's triangles and texture sizes.
+`forge.py glbstat` prints a GLB's triangles and texture sizes. `forge.py recolor` removes a colour cast.
 """
 import os
 import time
@@ -82,7 +85,8 @@ def build(cfg, job, seed, image, prefix):
         "mesh": n("VaeDecodeShapeTrellis", samples=["ks_up", 0], vae=["svae", 0]),
         # 3. texture voxels
         "texs": n("Trellis2TextureStage", positive=["up", 0], negative=["up", 1], shape_latent=["ks_up", 0]),
-        "ks_tex": n("KSampler", model=["unet", 0], seed=seed + 1, steps=12, cfg=1.0, sampler_name="euler",
+        "ks_tex": n("KSampler", model=["unet", 0], seed=seed + 1, steps=job.get("tex_steps", c["tex_steps"]),
+                    cfg=job.get("tex_cfg", c["tex_cfg"]), sampler_name="euler",
                     scheduler="normal", positive=["texs", 0], negative=["texs", 1], latent_image=["texs", 2],
                     denoise=1.0),
         "vox": n("VaeDecodeTextureTrellis", samples=["ks_tex", 0], vae=["tvae", 0], shape_subdivides=["mesh", 1]),
