@@ -37,21 +37,23 @@ Three takes of water lapping against a hull, then an 8-second loop without a sea
 
 ## 5. The Unity scene
 
-<img src="../../docs/media/warship_unity.jpg" width="820" alt="The warship on an ocean at golden hour, rendered in Unity">
+<img src="../../docs/media/warship_unity.jpg" width="820" alt="The warship crossing an ocean under a midday sky, smoke trailing from its chimney, rendered in Unity">
 
-*[The ten-second clip](../../docs/media/warship_float.mp4), recorded from this scene.*
+*[The ten-second clip](../../docs/media/warship_float.mp4), recorded from this scene: a fixed camera, the boat crossing from left to right.*
 
 The files in [unity/](unity/) rebuild the scene behind the clip. It was made with Unity 6000.6.11f1, HDRP 17.6 and the glTFast package 6.21.0, driven from the Unity CLI with the Pipeline package; other versions are untested.
 
 | File | What it does |
 |---|---|
 | `extract_textures.py` | pulls the three textures out of the GLB and repacks the mask the way HDRP reads it |
-| `Build.cs` | builds the whole scene: sun, sky, clouds, ocean, boat material, camera |
-| `BoatFloat.cs` | makes the hull follow the wave height at bow, stern and both sides |
+| `Build.cs` | builds the whole scene: sun, sky, clouds, ocean, boat material, smoke, camera |
+| `BoatFloat.cs` | moves the boat forward and makes the hull follow the wave height at bow, stern and both sides |
+| `Smoke.shader` | a soft, unlit puff for the exhaust particles |
 | `FrameRecorder.cs` | records 300 frames at 30 per second in play mode, then stops |
+| `passby_audio.py` | mixes an ambience with an engine that passes the camera: pitch drop, swell, left-to-right pan |
 
 1. Create a project from the High Definition 3D template and add `com.unity.cloud.gltfast` to it.
-2. Copy the model to `Assets/Benchy/warship_final.glb`, and `BoatFloat.cs` and `FrameRecorder.cs` to `Assets/Benchy/`.
+2. Copy the model to `Assets/Benchy/warship_final.glb`, and `BoatFloat.cs`, `FrameRecorder.cs` and `Smoke.shader` to `Assets/Benchy/`.
 3. Extract the textures beside it:
 
    ```powershell
@@ -64,19 +66,23 @@ The files in [unity/](unity/) rebuild the scene behind the clip. It was made wit
    unity command script run --file AgentScripts/Build.cs --entry Build.All
    ```
 
-5. Enter play mode. The frames land in `Recordings/frames`. Join them with a soundtrack:
+5. Enter play mode. The frames land in `Recordings/frames`.
+6. Make the soundtrack from two recordings of your own, then join it to the frames:
 
    ```powershell
-   ffmpeg -framerate 30 -i Recordings/frames/f_%04d.jpg -i ambience.mp3 -t 10 -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac clip.mp4
+   python examples\benchy\unity\passby_audio.py ambience.mp3 engine.mp3 passby.wav
+   ffmpeg -framerate 30 -i Recordings/frames/f_%04d.jpg -i passby.wav -t 10 -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac clip.mp4
    ```
 
 Why the textures are extracted: the material glTFast gives the model rendered see-through in HDRP here, so `Build.cs` puts the textures on a standard HDRP Lit material instead.
 
-For a still, set `timeMultiplier` to 0 in `Build.cs`: frozen water gives a sharper frame.
+To change the shot, edit the numbers in `Build.cs`: the sun is 52 degrees up (6 gives a golden hour, with exposure near 10.8), the boat moves at 2.6 m/s, and the camera stands 36 m to its side. For a still, set `timeMultiplier` to 0: frozen water gives a sharper frame.
 
-What the scene does not have: foam or a wake around the hull, and a shadow or reflection of the boat on the water. The boat is placed on the waves by the script, not by physics.
+The pitch drop in the soundtrack is exaggerated. At 2.6 m/s and 36 m from the camera a real engine would shift by well under 1 %, which nobody hears, so `passby_audio.py` treats it as passing 8 m from the microphone at 13 m/s. The numbers are at the top of the script.
 
-The soundtrack of the published clip is a sailing-boat ambience recorded by the Freesound community, not the water loop from step 3. Check the licence of any recording you use.
+What the scene does not have: a wake or foam around the hull, and a shadow or reflection of the boat on the water. The smoke is unlit. The boat is placed on the waves by the script, not by physics.
+
+The soundtrack of the published clip is two recordings from the Freesound community, a sailing-boat ambience and a diesel motor on a fishing boat, not the water loop from step 3. They are not in this repository. Check the licence of any recording you use.
 
 ## What to expect if you run it
 

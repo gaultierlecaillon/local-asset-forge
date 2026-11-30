@@ -10,6 +10,7 @@ public class BoatFloat : MonoBehaviour
     public float halfWidth = 2.0f;
     public float follow = 0.85f;      // how much of the wave slope the hull takes
     public float response = 2.2f;     // higher = snappier
+    public Vector3 velocity;          // metres per second, for a boat under way
 
     Vector3 basePos; Vector3 baseEuler;
     float y, pitch, roll;
@@ -37,6 +38,7 @@ public class BoatFloat : MonoBehaviour
     void Update()
     {
         if (water == null) return;
+        basePos += velocity * Time.deltaTime;
         var c = new Vector3(basePos.x, 0f, basePos.z);
         float bow = Height(0, c + Vector3.forward * halfLength);
         float stern = Height(1, c - Vector3.forward * halfLength);

@@ -1,6 +1,6 @@
-// Builds the whole scene: sun, sky, clouds, ocean, the boat with an HDRP Lit material, camera.
+// Builds the whole scene: sun, sky, clouds, ocean, the boat under way with exhaust smoke, a fixed camera.
 // Run it in an open Editor: unity command script run --file AgentScripts/Build.cs --entry Build.All
-// Sun angle, boat height and camera position are plain numbers below.
+// Sun angle, boat speed and camera position are plain numbers below.
 using UnityEngine; using UnityEditor; using UnityEditor.SceneManagement;
 using UnityEngine.Rendering; using UnityEngine.Rendering.HighDefinition;
 using System.Text;
@@ -45,7 +45,7 @@ public static class Build
         sun.useColorTemperature = true;
         sun.colorTemperature = 5600f;
         sun.shadows = LightShadows.Soft;
-        sunGo.transform.rotation = Quaternion.Euler(6f, -100f, 0f);
+        sunGo.transform.rotation = Quaternion.Euler(52f, -105f, 0f);
         var hdl = sunGo.GetComponent<HDAdditionalLightData>();
         hdl.angularDiameter = 0.53f;
 
@@ -68,7 +68,7 @@ public static class Build
 
         var fog = Add<Fog>(prof);
         fog.enabled.Override(true);
-        fog.meanFreePath.Override(700f);
+        fog.meanFreePath.Override(1200f);
         fog.baseHeight.Override(0f);
         fog.maximumHeight.Override(300f);
         fog.enableVolumetricFog.Override(true);
@@ -78,7 +78,7 @@ public static class Build
 
         var exp = Add<Exposure>(prof);
         exp.mode.Override(ExposureMode.Fixed);
-        exp.fixedExposure.Override(10.8f);
+        exp.fixedExposure.Override(12.5f);
 
         var tone = Add<Tonemapping>(prof);
         tone.mode.Override(TonemappingMode.ACES);
@@ -162,11 +162,50 @@ public static class Build
         EditorUtility.SetDirty(mat);
         foreach (var r in boat.GetComponentsInChildren<Renderer>()) r.sharedMaterial = mat;
         boat.transform.localScale = Vector3.one * 9f;
-        boat.transform.position = new Vector3(0f, 2.2f, 0f);
+        boat.transform.position = new Vector3(0f, 2.4f, -20.8f); // 3 s of warm-up brings it to the left edge
         boat.transform.rotation = Quaternion.Euler(0.5f, 0f, 2.5f);
 
         var fl = boat.AddComponent<BoatFloat>();
         fl.water = ocean;
+        fl.velocity = new Vector3(0f, 0f, 2.6f); // about 5 knots, bow first
+
+        // Exhaust smoke from the chimney top. World-space particles, so the trail stays behind.
+        const string smokeMatPath = "Assets/Benchy/Smoke.mat";
+        var smokeMat = AssetDatabase.LoadAssetAtPath<Material>(smokeMatPath);
+        if (smokeMat == null) { smokeMat = new Material(Shader.Find("Benchy/Smoke")); AssetDatabase.CreateAsset(smokeMat, smokeMatPath); }
+        var smokeGo = new GameObject("Smoke");
+        smokeGo.transform.SetParent(boat.transform, false);
+        smokeGo.transform.localPosition = new Vector3(-0.0027f, 0.425f, -0.086f);
+        smokeGo.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+        smokeGo.transform.localScale = Vector3.one / 9f;
+        var ps = smokeGo.AddComponent<ParticleSystem>();
+        var main = ps.main;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(3.5f, 5.5f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 2.6f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.55f, 0.9f);
+        main.startRotation = new ParticleSystem.MinMaxCurve(0f, 6.28f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.10f, 0.10f, 0.11f, 1f), new Color(0.22f, 0.22f, 0.23f, 1f));
+        main.maxParticles = 1500;
+        var em = ps.emission; em.rateOverTime = 45f;
+        var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 7f; sh.radius = 0.2f;
+        var sol = ps.sizeOverLifetime; sol.enabled = true;
+        sol.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f, 4.5f)));
+        var col = ps.colorOverLifetime; col.enabled = true;
+        var grad = new Gradient();
+        grad.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                     new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.55f, 0.08f), new GradientAlphaKey(0.25f, 0.5f), new GradientAlphaKey(0f, 1f) });
+        col.color = grad;
+        var lim = ps.limitVelocityOverLifetime; lim.enabled = true; lim.dampen = 0.06f; lim.limit = 0.6f;
+        var force = ps.forceOverLifetime; force.enabled = true; force.space = ParticleSystemSimulationSpace.World;
+        force.x = -0.25f; force.y = 0.25f; force.z = -0.5f;
+        var noise = ps.noise; noise.enabled = true; noise.strength = 0.35f; noise.frequency = 0.5f; noise.scrollSpeed = 0.3f;
+        var rol = ps.rotationOverLifetime; rol.enabled = true; rol.z = new ParticleSystem.MinMaxCurve(-0.4f, 0.4f);
+        var psr = smokeGo.GetComponent<ParticleSystemRenderer>();
+        psr.sharedMaterial = smokeMat;
+        psr.sortMode = ParticleSystemSortMode.Distance;
+        psr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
         // Camera
         var camGo = new GameObject("Main Camera");
@@ -176,10 +215,10 @@ public static class Build
         hdc.antialiasing = HDAdditionalCameraData.AntialiasingMode.TemporalAntialiasing;
         cam.fieldOfView = 30f;
         cam.nearClipPlane = 0.1f; cam.farClipPlane = 20000f;
-        camGo.transform.position = new Vector3(11.5f, 1.0f, 13.5f);
-        camGo.transform.LookAt(new Vector3(-2f, 2.3f, 1.7f));
+        camGo.transform.position = new Vector3(36f, 2.0f, 0f); // side-on: the boat crosses left to right
+        camGo.transform.LookAt(new Vector3(0f, 4.6f, 0f));
 
-        camGo.AddComponent<FrameRecorder>();
+        camGo.AddComponent<FrameRecorder>().sway = 0f;
 
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/BenchyRender.unity");
         AssetDatabase.SaveAssets();

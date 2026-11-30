@@ -11,9 +11,9 @@ No credits. No cloud. No account.
 ![ComfyUI 0.44+](https://img.shields.io/badge/ComfyUI-0.44%2B-3b82f6)
 ![agent ready](https://img.shields.io/badge/agent-ready-8b5cf6)
 
-<img src="docs/media/warship_float.gif" width="640" alt="A weathered grey warship version of the Benchy boat riding a swell at golden hour">
+<img src="docs/media/warship_float.gif" width="640" alt="A weathered grey warship version of the Benchy boat crossing the frame on open sea, smoke trailing from its chimney">
 
-*One photo and one sentence in. A textured 3D model out, floating in a game engine. [Watch it with sound](docs/media/warship_float.mp4).*
+*One photo and one sentence in. A textured 3D model out, under way in a game engine. [Watch it with sound](docs/media/warship_float.mp4).*
 
 </div>
 
@@ -62,11 +62,11 @@ Four repaints in about 4 seconds each. This is seed 4. The image model keeps the
 
 ### 4. In the engine
 
-<img src="docs/media/warship_unity.jpg" width="820" alt="The warship model on an ocean at golden hour, rendered in Unity">
+<img src="docs/media/warship_unity.jpg" width="820" alt="The warship model crossing an ocean under a midday sky, smoke trailing from its chimney, rendered in Unity">
 
-The GLB dropped into a Unity HDRP scene: an ocean, a low sun, clouds, and a small script that makes the hull ride the swell. The clip at the top of this page is ten seconds of that scene. The scene scripts and the steps are in [examples/benchy](examples/benchy/#5-the-unity-scene); Unity is not part of the kit, and any engine that reads GLB would do.
+The GLB dropped into a Unity HDRP scene: an ocean, a midday sky, a script that makes the hull ride the swell while it moves, and exhaust smoke from the chimney. The clip at the top of this page is ten seconds of that scene, filmed by a fixed camera. The scene scripts and the steps are in [examples/benchy](examples/benchy/#5-the-unity-scene); Unity is not part of the kit, and any engine that reads GLB would do.
 
-The kit also makes sound, and the example includes a water loop made with it (`3_sound.json`, `4_cuts.json`). The ambience you hear in the clip is not from the kit: it is a recording from the Freesound community.
+The kit also makes sound, and the example includes a water loop made with it (`3_sound.json`, `4_cuts.json`). What you hear in the clip is not from the kit: the sea ambience and the diesel engine are two recordings from the Freesound community, and the engine's drop in pitch as the boat passes is added in the mix and exaggerated.
 
 ---
 

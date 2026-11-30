@@ -9,7 +9,7 @@ public class FrameRecorder : MonoBehaviour
     public int width = 1920, height = 1080, fps = 30;
     public int warmupFrames = 90, frames = 300;
     public string folder = "Recordings/frames";
-    public float sway = 0.35f;
+    public float sway = 0.35f;   // 0 = fixed shot on a tripod
 
     RenderTexture rt; Texture2D tex; Quaternion baseRot; Vector3 basePos;
 
@@ -46,6 +46,6 @@ public class FrameRecorder : MonoBehaviour
         float py = (Mathf.PerlinNoise(1.7f, t * 0.22f) - 0.5f) * 2f;
         float pr = (Mathf.PerlinNoise(t * 0.18f, 5.1f) - 0.5f) * 2f;
         transform.rotation = baseRot * Quaternion.Euler(px * sway, py * sway, pr * sway * 1.5f);
-        transform.position = basePos + Vector3.up * (Mathf.Sin(t * 0.9f) * 0.06f);
+        transform.position = basePos + Vector3.up * (Mathf.Sin(t * 0.9f) * 0.17f * sway);
     }
 }
