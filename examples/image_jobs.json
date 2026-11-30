@@ -1,0 +1,13 @@
+[
+  {
+    "name": "water_pump",
+    "seeds": [1, 2],
+    "prompt": "a small portable water pump machine, hand-painted game prop, a rounded sky-blue tank body on four short rubber feet, a chunky vertical piston on top with a cream cap, a thick dark rubber hose stub at the front, cream trim and bolts, one amber lamp, a little rust at the seams, single object, three-quarter view, plain white background"
+  },
+  {
+    "name": "riverbed",
+    "w": 1344, "h": 768,
+    "seeds": [1],
+    "prompt": "a dry riverbed where clear shallow water has just returned, rounded pale stones along the banks, grass tufts and wildflowers, two young trees, pale overgrown ruins in the distance, blue sky with clouds, warm sunlight, painted concept art for a game"
+  }
+]

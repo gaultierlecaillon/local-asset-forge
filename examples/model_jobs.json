@@ -1,0 +1,8 @@
+[
+  {
+    "name": "water_pump",
+    "image": "out/images/water_pump_s1.png",
+    "faces": 8000,
+    "shape_res": 1024
+  }
+]

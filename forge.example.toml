@@ -1,0 +1,45 @@
+# Copy this file to forge.toml and keep only what differs from the defaults shown here.
+# forge.toml is looked up in the current folder, then in each folder above it, then beside forge.py.
+# Put it at the root of your game project and the kit works from anywhere inside it.
+
+[comfy]
+url = "http://127.0.0.1:8199"   # the ComfyUI the kit talks to. 8199 keeps clear of the desktop app's 8188.
+install = ""                    # folder holding ComfyUI's main.py. Empty: Comfy Desktop's install.
+python = ""                     # the Python that runs ComfyUI. Empty: the virtual environment in the install.
+models = ""                     # ComfyUI's models folder, where `setup` puts the weights. Empty: found from the install.
+data = ""                       # user, input and output folders of the ComfyUI that `start` runs. Empty: a per-user folder.
+prefix = "forge"                # subfolder the kit uses inside ComfyUI's input and output folders
+extra_args = []                 # more arguments for ComfyUI, for example ["--lowvram"]
+
+[paths]                         # relative paths start at the folder that holds forge.toml
+refs = "."                      # where reference pictures named in a jobs file are looked up
+images = "out/images"           # pictures from `image`
+models = "out/models"           # GLB files from `model`
+takes = "out/takes"             # raw sound takes from `sound`
+sounds = "out/sounds"           # finished WAV files from `cut`
+
+[image]
+lora = ""                       # your style LoRA, a file in ComfyUI's loras folder. Empty: none.
+lora_strength = 1.0
+trigger = ""                    # the phrase your LoRA was trained on; added to every prompt while the LoRA is on
+steps = 4
+w = 1024
+h = 1024
+seeds = [1, 2, 3, 4]
+unet = "flux-2-klein-4b-fp8.safetensors"
+clip = "qwen_3_4b.safetensors"
+vae = "flux2-klein-4b-vae.safetensors"
+
+[model]
+faces = 10000                   # triangle budget
+tex = 2048                      # texture size
+maps = "color"                  # "color": base colour only. "full": also metal/roughness, normal and occlusion.
+shape_res = 1536                # 1024 needs far less graphics memory and is plenty for a small prop
+seeds = [1]
+
+[sound]
+checkpoint = "stable_audio_3_small_sfx.safetensors"
+seconds = 5
+steps = 8
+cfg = 1.0
+seeds = [1, 2, 3, 4, 5, 6]

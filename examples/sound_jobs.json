@@ -1,0 +1,12 @@
+[
+  {
+    "name": "bar_clink",
+    "seconds": 1.5,
+    "prompt": "Single metal clink, one hit, a steel bar tapped once against another steel bar, short ring."
+  },
+  {
+    "name": "motor_hum",
+    "seconds": 10,
+    "prompt": "A small friendly electric motor humming steadily, soft warm servo whir, gentle and quiet, continuous steady loop. No beeps, no music."
+  }
+]

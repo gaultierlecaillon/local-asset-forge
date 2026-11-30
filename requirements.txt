@@ -1,0 +1,3 @@
+# Only needed when you do not run the kit with ComfyUI's own Python, which already has both.
+pillow
+numpy

@@ -1,0 +1,5 @@
+[
+  {"src": "bar_clink_s1.flac", "out": "bar_clink_1.wav", "tail": 0.1},
+  {"src": "bar_clink_s2.flac", "out": "bar_clink_2.wav", "tail": 0.1},
+  {"src": "motor_hum_s1.flac", "out": "motor_hum_loop.wav", "kind": "loop", "start": 0.3, "end": 9.8, "peak": -6}
+]
