@@ -56,6 +56,7 @@ Three assets that already had models from a paid cloud generator were rebuilt lo
 
 - **Time depends on free graphics memory.** With the GPU to itself and `shape_res: 1024`, a model takes about a minute. At 1536 with a game editor open, 2 to 6 minutes. Once, memory spilled into system RAM and a model took 19 minutes.
 - **The shape decode can ask for 9 to 10 GB.** If something else holds part of the GPU it fails. Use `shape_res: 1024` for small pieces, stop your game's play mode during a batch, and run `forge.py free` afterwards.
+- **A strong flat colour can drift.** A bright orange boat came out salmon: the shape was right, the hue was not. Compare the model with the picture, and correct the texture's colour if it matters.
 - **Small coloured parts drift.** Amber lamps came out red; a red body came out slightly darker than the picture. Check them against the picture; another seed usually fixes it.
 - **`maps: full` rarely pays off on a matte, painted look.** Normal and occlusion maps gave slightly crisper edges, not worth three more textures per model for us. On a shiny or realistic look it may be different.
 - **Pixal3D is kept for comparison only.** It needs two more weight files (`pixal3d_int8_convrot` and MoGe-2) that `setup` does not download; ComfyUI's template offers them.
